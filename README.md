@@ -4,6 +4,19 @@
 
 A CodePath CYB102 team capstone investigating FTP and SSH brute-force traffic using labeled network flows. This portfolio documents the investigation and extends it with reproducible defensive analytics.
 
+## Verified follow-up results
+
+![Held-out comparison of recall and F1](assets/detection-comparison.svg)
+
+| Service | Method | Precision | Recall | False-positive rate | F1 |
+|---|---|---:|---:|---:|---:|
+| FTP | Fixed rule | 99.92% | 41.94% | 0.38% | 59.08% |
+| FTP | Random forest | 100.00% | 99.93% | 0.00% | 99.96% |
+| SSH | Fixed rule | 75.63% | 51.80% | 48.08% | 61.49% |
+| SSH | Random forest | 99.47% | 98.38% | 1.50% | 98.92% |
+
+Both methods were evaluated on identical held-out records: 3,114 FTP flows and 2,325 SSH flows. No identical selected feature vectors were shared across training and test sets. See the [experiment record](results/README.md) and [machine-readable metrics](results/heldout_metrics.csv). These are within-capture benchmark results, not production performance.
+
 ## Results at a glance
 
 | Traffic category | Flows |
@@ -77,10 +90,10 @@ python compare_models.py /path/to/Tuesday-WorkingHours.pcap_ISCX.csv --output co
 python -m unittest -v
 ```
 
-**Status:** implementation published; full-dataset comparison pending. Synthetic tests check functionality and split isolation, not real detection effectiveness. The random forest is a candidate detector, not a demonstrated improvement. Grouping duplicate feature vectors reduces one leakage risk but does not establish independence between attack sessions or capture days. A separate capture or time-based validation would be required for stronger generalization claims.
+**Status:** implementation and full-dataset experiment completed on the supplied Tuesday CSV. Synthetic tests check functionality and split isolation, not real detection effectiveness. The random forest improved recall and F1 on this held-out split; external validation is still needed. Grouping duplicate feature vectors reduces one leakage risk but does not establish independence between attack sessions or capture days. A separate capture or time-based validation would be required for stronger generalization claims.
 
 ## Attribution and limitations
 
 Original investigation: CodePath CYB102 team capstone, 2026. Portfolio documentation and follow-up utilities are separate from the original team submission. The original notebook is not redistributed pending confirmation of team and course sharing permissions.
 
-Single-day benchmark traffic is not representative of every production network. Labels are used for retrospective evaluation, not live detection inputs. No new real-data performance claims are made without rerunning the dataset.
+Single-day benchmark traffic is not representative of every production network. Labels are used for retrospective evaluation, not live detection inputs. The follow-up results above were computed on the supplied original dataset.
