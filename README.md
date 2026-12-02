@@ -45,6 +45,22 @@ Recommended controls include MFA where supported, SSH key authentication, restri
 
 Obtain the Tuesday machine-learning CSV from the [CICIDS2017 dataset](https://www.unb.ca/cic/datasets/ids-2017.html). The dataset is not redistributed here.
 
+### Run the follow-up evaluator
+
+```bash
+git clone https://github.com/Jerusalem12/cicids2017-threat-hunting.git
+cd cicids2017-threat-hunting
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python evaluate.py /path/to/Tuesday-WorkingHours.pcap_ISCX.csv --output results.json
+python -m unittest -v
+```
+
+The new evaluator reports precision, recall, false-positive rate and F1 as fractions (0–1), along with confusion counts and invalid-record exclusions. It uses the original two-feature baseline but excludes invalid durations and packet counts explicitly, so results may differ from the notebook. Tests use synthetic records; they do not establish real-world performance.
+
+[![Detection tests](https://github.com/Jerusalem12/cicids2017-threat-hunting/actions/workflows/tests.yml/badge.svg)](https://github.com/Jerusalem12/cicids2017-threat-hunting/actions/workflows/tests.yml)
+
 ## Attribution and limitations
 
 Original investigation: CodePath CYB102 team capstone, 2026. Portfolio documentation and follow-up utilities are separate from the original team submission. The original notebook is not redistributed pending confirmation of team and course sharing permissions.
