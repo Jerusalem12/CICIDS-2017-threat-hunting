@@ -61,6 +61,24 @@ The new evaluator reports precision, recall, false-positive rate and F1 as fract
 
 [![Detection tests](https://github.com/Jerusalem12/cicids2017-threat-hunting/actions/workflows/tests.yml/badge.svg)](https://github.com/Jerusalem12/cicids2017-threat-hunting/actions/workflows/tests.yml)
 
+## Extension: held-out machine learning comparison
+
+The follow-up experiment compares the fixed rules against a balanced random forest using ten flow features, including packet counts, byte counts, rates, duration and TCP flags. Each service is evaluated independently.
+
+- A seeded group split assigns approximately 70% of unique feature groups to training and 30% to testing.
+- Identical selected feature vectors cannot appear in both sets.
+- Both methods are scored on exactly the same valid held-out rows.
+- Labels are targets only, not input features.
+- The report includes confusion counts, precision, recall, FPR, F1, feature importance and a SHA-256 dataset fingerprint.
+
+```bash
+pip install -r requirements.txt
+python compare_models.py /path/to/Tuesday-WorkingHours.pcap_ISCX.csv --output comparison.json
+python -m unittest -v
+```
+
+**Status:** implementation published; full-dataset comparison pending. Synthetic tests check functionality and split isolation, not real detection effectiveness. The random forest is a candidate detector, not a demonstrated improvement. Grouping duplicate feature vectors reduces one leakage risk but does not establish independence between attack sessions or capture days. A separate capture or time-based validation would be required for stronger generalization claims.
+
 ## Attribution and limitations
 
 Original investigation: CodePath CYB102 team capstone, 2026. Portfolio documentation and follow-up utilities are separate from the original team submission. The original notebook is not redistributed pending confirmation of team and course sharing permissions.
